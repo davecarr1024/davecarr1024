@@ -17,6 +17,7 @@ The goal is to make ideas easy to edit from anywhere, including a phone, before 
 - `symbolic-math-lab.md`: future design for a SymPy-like C++23 symbolic expression and rewrite system.
 - `spreadsheet-wars.md`: future design for a naval operations analysis sandbox centered on probabilistic salvo, detection, and decision models.
 - `go-forth.md`: future design for an approximate, destination-discovery Japan railway adventure planner.
+- `faultline.md`: future design for an operationally rigorous distributed earthquake-data pipeline with protobuf service contracts, a queryable event store, map UI, and observable scaling behavior.
 
 ## Promoted Origin Designs
 
