@@ -1,9 +1,13 @@
 # Denden Design Doc
 
-**Status:** concept, being developed. This is the working design. The original
-concept, including long-range ideas not repeated here, is in
-[denden-origin.md](denden-origin.md); section numbers refer to it. Several
-names have changed since then; see [Names](#names).
+**Status:** promoted to
+[denden](https://github.com/davecarr1024/denden) as an active project. This
+file is retained as the promoted design; the project's own
+`docs/design.md` is authoritative.
+
+The original concept, including long-range ideas not repeated here, is in
+[denden-origin.md](denden-origin.md); section numbers refer to it. Several names
+have changed since then; see [Names](#names).
 
 ## Core Question
 

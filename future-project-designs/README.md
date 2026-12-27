@@ -18,7 +18,6 @@ The goal is to make ideas easy to edit from anywhere, including a phone, before 
 - `spreadsheet-wars.md`: future design for a naval operations analysis sandbox centered on probabilistic salvo, detection, and decision models.
 - `go-forth.md`: future design for an approximate, destination-discovery Japan railway adventure planner.
 - `faultline.md`: future design for an operationally rigorous distributed earthquake-data pipeline with protobuf service contracts, a queryable event store, map UI, and observable scaling behavior.
-- `denden.md`: future design for a self-hosted Go system that represents AI, deterministic, and human work as durable typed tasks over versioned knowledge and reusable views.
 
 ## Promoted Origin Designs
 
@@ -27,6 +26,7 @@ guidance, findings, and executable artifacts live in the linked project repo.
 
 - `paper-railroad.md`: origin design for active `/home/davecarr1024/projects/paper_railroad`.
 - `eastman-reconstruction.md`: origin design for active `/home/davecarr1024/projects/eastman1`.
+- `denden.md`: promoted design for active `/home/davecarr1024/projects/denden`.
 - `game-ai-lab.md`: origin design for completed-v1 `/home/davecarr1024/projects/game_ai_lab`.
 - `rule-lab.md`: origin design for completed-v1 `/home/davecarr1024/projects/rule_lab`.
 
