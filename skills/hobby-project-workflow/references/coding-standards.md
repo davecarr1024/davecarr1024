@@ -17,12 +17,8 @@ Project-local configuration is authoritative when it differs. Use this reference
 - Provide a coverage command and a presubmit or all-check command.
 - For multi-module projects, group code by domain/module using directories and matching namespaces/packages.
 - No push is ready until presubmit, coverage gate, documentation updates,
-  fresh-context self review, and a read-only `agy` code-and-design review all
-  succeed against the intended push contents. Repeat checks and review after
-  material fixes. An exhausted `agy` quota or usage limit is a documented
-  `quota-skipped` exception after full local gates and fresh-context self
-  review; other unavailable or incomplete reviews block the push unless Dave
-  explicitly waives it. Never use `--dangerously-skip-permissions` for review.
+  and a fresh-context code-and-design self review all succeed against the
+  intended push contents. Repeat checks and review after material fixes.
 - Prefer local pre-commit hooks plus CI for the same checks.
 
 ## Unit Of Work

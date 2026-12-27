@@ -102,15 +102,10 @@ The design should be specific enough to guide implementation but not so large th
 ## 3.5. Post-Design Review
 
 After a substantial design rewrite, roadmap reset, or major phase-plan change,
-run a dual design review before treating the design as ready for
+run a fresh-context design review before treating the design as ready for
 implementation.
 
-The review has two parts:
-
-- local deep review by the current agent,
-- external review with `agy` in read-only plan mode.
-
-The local review should check:
+The review should check:
 
 - whether the design preserves the project thesis,
 - whether the central abstraction is named clearly,
@@ -118,18 +113,10 @@ The local review should check:
 - whether implementation order matches dependency order,
 - whether old assumptions or stale phase text contradict the new direction,
 - whether open questions are captured instead of hidden inside prose,
-- whether the next implementation checkpoint is small enough to test.
+- whether the next implementation checkpoint is small enough to test,
+- whether terminology is weak or implementation traps are left unstated.
 
-The `agy` review should be asked to focus on:
-
-- contradictions,
-- unclear abstractions,
-- missing phase gates,
-- weak terminology,
-- implementation traps,
-- open questions.
-
-After both reviews:
+After the review:
 
 - implement obvious documentation fixes,
 - update `docs/design.md`, `docs/roadmap.md`, and project-local agent guidance
@@ -143,9 +130,8 @@ design has become internally coherent enough to guide the next bite-size
 implementation step.
 
 The same review discipline applies at every push boundary, not only at the end
-of a completed implementation phase. The final pre-push review should include
-both a fresh-context self review and a completed `agy` review of code and design
-together, following the read-only rules in Section 7.5.
+of a completed implementation phase. The final pre-push review should be a
+fresh-context self review of code and design together, following Section 7.5.
 
 ## 4. Repo Creation And Design Promotion
 
@@ -269,36 +255,16 @@ The pre-push sequence is:
 1. Complete the intended code, tests, research, and documentation changes.
 2. Run the repository's local presubmit and evidence gates.
 3. Perform a fresh-context self review against the project design, current
-   phase, root standards, and exact files intended for the push.
-4. Run `agy` in plan mode for an independent code-and-design review. Name the
-   changed files and direct it to the relevant design and agent documents. Ask
-   it to check correctness, regressions, test evidence, invariants, goal fit,
-   scope discipline, interfaces, documentation, and provenance. For a
+   phase, root standards, and exact files intended for the push. Check
+   correctness, regressions, test evidence, invariants, goal fit, scope
+   discipline, interfaces, documentation, and provenance. For a
    documentation-only change, the code findings may be "not applicable," but
    the design and consistency review still runs.
-5. Apply obviously correct findings. Surface real tradeoffs or design choices
+4. Apply obviously correct findings. Surface real tradeoffs or design choices
    to the user. If review-driven fixes materially change the result, rerun the
-   local gates and start a fresh `agy` review.
-6. Push only after the last local and external reviews describe the contents
-   that will actually be sent.
-
-Use a conservative invocation shaped like:
-
-```bash
-agy --mode plan --effort high --sandbox --print-timeout 10m \
-  --log-file /tmp/agy-<project>-review.log \
-  --print "Perform a read-only code-and-design review of the named files. Use file-reading tools only. Do not run terminal, shell, Git, test, or file-editing commands."
-```
-
-Add context directories with `--add-dir` when the design or root standards live
-outside the repository being reviewed. Do not use
-`--dangerously-skip-permissions`. If `agy` reports an exhausted quota or usage
-limit, record a `quota-skipped` review and proceed only after full local gates
-and fresh-context self review pass. Do not retry to evade the limit or describe
-the skip as an `agy` pass. Other unavailable, authentication, permission, or
-incomplete-review failures block the push unless the user explicitly waives
-that review. Record the exact failure and completed self-review; do not
-describe a pasted review or self-review as an `agy` pass.
+   local gates and the self review.
+5. Push only after the last review describes the contents that will actually be
+   sent.
 
 ## 8. Phase Completion
 
@@ -316,13 +282,6 @@ A roadmap or major phase is complete when:
 - the current agent performs a fresh-context self review of the code against
   the design, the design against the project goals, and both against the root
   development principles,
-- `agy` completes the read-only code-and-design review required by Section 7.5,
-  focused on whether the implementation follows the design and whether the
-  design still serves the project principles, goals, and rules; a documented
-  `quota-skipped` review is the defined exception,
-- if the user explicitly waives another failed or unavailable `agy` review, the
-  phase record says so; pasted user-provided external review can be used as
-  advisory input, but agents should not imply that an `agy` review ran,
 - obviously correct review findings are implemented,
 - review findings that are open questions, tradeoffs, or design choices are
   surfaced to the user for discussion before moving to the next phase,

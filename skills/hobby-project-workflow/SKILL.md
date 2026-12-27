@@ -45,17 +45,9 @@ Before calling a coding task done:
 - Keep the 100% production-code coverage goal intact unless the project documents a narrow exception.
 - Update Markdown docs when architecture, commands, phases, or behavior change.
 - Treat every push as a review boundary. After local verification, perform a
-  fresh-context self review and run `agy` in read-only plan mode for an
-  independent code-and-design review of the intended push contents. Apply
-  obvious findings and repeat verification and review after material changes.
-- When `agy` reports an exhausted quota or usage limit, record a
-  `quota-skipped` review, complete the full local gates and fresh-context self
-  review, and proceed without a waiver. Do not retry to evade the limit or
-  describe the skip as a completed review. Other unavailable, authentication,
-  permission, or incomplete-review failures block the push unless Dave
-  explicitly waives it. Never use `--dangerously-skip-permissions`; tell `agy`
-  to use file-reading tools only and prohibit terminal, shell, Git, test, and
-  file-editing commands.
+  fresh-context code-and-design self review of the intended push contents.
+  Apply obvious findings and repeat verification and review after material
+  changes.
 - Report exactly which checks ran and which did not.
 
 Read `references/coding-standards.md` when adding code, creating a repo, selecting commands, or applying language-specific defaults.

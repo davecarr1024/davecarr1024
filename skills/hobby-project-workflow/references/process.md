@@ -119,20 +119,9 @@ Verification should answer whether the behavior changed as intended, invalid sta
 ## Push-Boundary Review
 
 Every push, including incremental and documentation-only pushes, requires a
-fresh-context self review followed by a completed `agy` code-and-design review
-in read-only plan mode. Review the final intended files and relevant design
-context. Apply obvious findings, rerun local checks, and repeat the external
-review after material changes. Surface tradeoffs before pushing.
-
-Tell `agy` to use file-reading tools only and not run terminal, shell, Git,
-test, or file-editing commands. Use sandboxing when supported and never use
-`--dangerously-skip-permissions`. If `agy` reports an exhausted quota or usage
-limit, record a `quota-skipped` review and proceed only after the full local
-gates and fresh-context self review pass; do not retry to evade the limit or
-describe the skip as an `agy` pass. Other unavailable, authentication,
-permission, or incomplete-review failures block the push unless Dave explicitly
-waives the review; report the exact failure without describing a self-review or
-pasted review as an `agy` pass.
+fresh-context code-and-design self review. Review the final intended files and
+relevant design context. Apply obvious findings, then rerun local checks and
+the review after material changes. Surface tradeoffs before pushing.
 
 ## Phase Completion
 
@@ -142,9 +131,7 @@ A phase is complete when:
 - tests or checks pass,
 - docs reflect the current model,
 - known gaps are written down,
-- the intended push contents pass fresh-context self review and the read-only
-  `agy` code-and-design review, or have a documented `quota-skipped` review
-  under the push-boundary policy,
+- the intended push contents pass a fresh-context code-and-design self review,
 - the phase is committed,
 - the commit is pushed when a remote exists,
 - the next phase can build on it without re-explanation.

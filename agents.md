@@ -52,25 +52,14 @@ Before calling a coding task done:
 - Treat every `git push` as a review boundary, including incremental and
   documentation-only pushes, not only roadmap or major phase completion.
   After the intended push contents and documentation are complete and local
-  checks pass, perform both a fresh-context self review and a read-only
-  external code-and-design review with `agy` in plan mode. The review should
-  inspect the final changed files and relevant design context, checking code
-  correctness, regressions, tests, invariants, implementation-to-design fit,
-  design-to-goal fit, phase scope, and documentation/provenance consistency.
-- Run `agy` conservatively: use `--mode plan`, sandboxing when supported, and
-  an explicit instruction to use file-reading tools only and not run terminal,
-  shell, Git, test, or file-editing commands. Never use
-  `--dangerously-skip-permissions` to make a review succeed.
-- Apply obviously correct review findings, rerun local verification, and run a
-  fresh `agy` review when the response causes material changes. Surface open
+  checks pass, perform a fresh-context code-and-design self review. The review
+  should inspect the final changed files and relevant design context, checking
+  code correctness, regressions, tests, invariants, implementation-to-design
+  fit, design-to-goal fit, phase scope, and documentation/provenance
+  consistency.
+- Apply obviously correct review findings, then rerun local verification and
+  the self review when the response causes material changes. Surface open
   questions, tradeoffs, or design choices to the user before pushing.
-- If `agy` reports an exhausted quota or usage limit, record a `quota-skipped`
-  review and proceed only after full local gates and fresh-context self review
-  pass. Do not retry to evade the limit or report the skip as a completed
-  `agy` pass. Other unavailable, authentication, permission, or incomplete
-  review failures block the push unless the user explicitly waives the external
-  review. Report the exact failure and the self-review evidence; pasted
-  user-provided review remains advisory.
 - Report exactly which checks and review passes ran, their outcome, and whether
   the intended push contents changed after the final review.
 

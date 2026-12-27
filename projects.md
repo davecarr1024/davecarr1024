@@ -107,8 +107,8 @@ See `future-project-designs/rigid-body-lab.md` for its rigid-body companion and 
 - Give every project a good name as part of the initial brainstorming process: short punchy proper-noun names for creative/releasable projects, descriptive names for labs and experiments.
 - Use the agent-enabled development process: brainstorm, name, design, phase, execute, verify, and checkpoint.
 - Treat every push as a code-and-design review boundary: run local evidence
-  gates and a fresh-context self review, then use `agy` in read-only plan mode
-  for an independent review of the final intended contents before pushing.
+  gates and a fresh-context self review of the final intended contents before
+  pushing.
 - Preserve not-being-stuck as a first-class goal: define the next bite, design it, implement it, verify it, and deliver it as a stable building block.
 - Use Markdown for durable documentation.
 - Give every project a root `README.md` and an explicit design record; use

@@ -36,20 +36,11 @@ These standards summarize the patterns already present across my checked-out rep
 - Defer optional interfaces, evaluators, and strategy hooks until a concrete use case proves they are needed.
 - No push is ready until the presubmit command, a coverage gate for
   model-oriented code (or a documented alternate evidence gate), documentation
-  updates, a fresh-context self review, and a read-only `agy` code-and-design
-  review all succeed against the intended push contents. This applies to every
-  push, including incremental and documentation-only pushes, not only roadmap
-  or major phase completion.
-- Use `agy` in plan mode with sandboxing when supported. Tell it to use
-  file-reading tools only and prohibit terminal, shell, Git, test, and
-  file-editing commands. Never use `--dangerously-skip-permissions` for review.
-- Apply obvious findings, rerun verification, and repeat the external review
-  after material changes. Surface genuine tradeoffs or design choices before
-  pushing. An exhausted `agy` quota or usage limit is a documented
-  `quota-skipped` exception after full local gates and fresh-context self
-  review; other unavailable or incomplete reviews block the push unless the
-  user explicitly waives it. Report the exact failure without presenting pasted
-  or self-generated review as an `agy` pass.
+  updates, and a fresh-context code-and-design self review all succeed against
+  the intended push contents. This applies to every push, including incremental
+  and documentation-only pushes, not only roadmap or major phase completion.
+- Apply obvious findings, then rerun verification and the self review after
+  material changes. Surface genuine tradeoffs or design choices before pushing.
 - Prefer local pre-commit hooks plus CI for the same checks. The hook catches mistakes before commit; CI proves the same workflow from a clean checkout.
 
 ## Unit Of Work Standard
