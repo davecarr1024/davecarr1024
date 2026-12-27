@@ -24,8 +24,9 @@ execution belongs in the control plane.
 - **Interesting and functional.** Denden should be a working system, not only
   a model that teaches how schedulers work.
 - **V1 is the first slice of the real system.** It has the real shape at small
-  scale: real contracts, API, SDK, and store, running locally. Work that later
-  versions would throw away does not belong in it.
+  scale: a distributed system with real contracts, API, SDK, and store, run
+  locally in Docker. Work that later versions would throw away does not belong
+  in it.
 - **Everything is explainable.** Stored state can say why a task ran, stopped,
   waited, or cost what it did, even after a crash.
 
@@ -152,7 +153,11 @@ When a task reaches a final state, its unfinished descendants are cancelled.
 
 - **Transitions are pure.** One function, `Apply(state, command, now)`, decides
   every change. The scheduler saves the new state and its events in one
-  transaction. Tests use the same function with a simulated clock.
+  database transaction. Tests use the same function with a simulated clock.
+- **The database settles races.** A root task and its descendants form a tree,
+  and commands on one tree are serialized by a database lock on its root. Time
+  comes from the database clock. Correctness never depends on there being only
+  one scheduler process.
 - **Leases.** Only the active attempt can finish a task, submit children, or
   renew, and only while `now < deadline`. Repeating an accepted `Finish`
   returns the recorded outcome.
@@ -169,19 +174,42 @@ When a task reaches a final state, its unfinished descendants are cancelled.
 
 ## V1 Shape
 
-V1 runs locally with one scheduler instance. The layers are the ones later
-versions keep:
+V1 is a distributed system from the start, run and tested locally with Docker
+Compose:
 
-- a Go scheduler service, with PostgreSQL holding authoritative state;
+- a Go scheduler service that keeps no authoritative state in memory;
+- PostgreSQL, holding all authoritative state;
+- worker containers built on a Go SDK with typed handles;
 - contracts and the task API defined in Protocol Buffers;
-- a Go SDK with typed handles, used by separate worker processes;
 - a CLI to submit, answer, cancel, and inspect.
 
 V1 configuration chooses one implementation per contract. Scheduler-driven
 selection comes later without changing any caller.
 
-API calls: `Submit`, `Get`, `Cancel`, `Answer`, `Claim`, `Renew`, `Finish`,
-and `ReportUsage`.
+### Ready For Kubernetes Later
+
+Moving to Kubernetes should need new deployment files, not new application
+code. V1 therefore follows these rules:
+
+- **Containers are disposable.** Any scheduler or worker can be stopped or
+  replaced at any time. On a stop signal, a worker claims nothing new and
+  finishes or gives up its current attempts.
+- **Workers connect out.** They call the scheduler to claim work, so nothing
+  needs to know a worker's address, and adding workers needs no registration.
+- **No shared disk.** Workers fetch repositories by URL and commit, not from
+  mounted folders. Small artifacts live in PostgreSQL behind an interface that
+  object storage can implement later.
+- **Configuration comes from outside.** Settings and secrets arrive through
+  environment variables or mounted files, and are never built into images.
+- **Services report health.** Each has health and readiness checks, and writes
+  structured logs with task and attempt IDs to standard output.
+- **Schema changes are a separate step**, not a side effect of starting a
+  scheduler.
+
+### API
+
+`Submit`, `Get`, `Cancel`, `Answer`, `Claim`, `Renew`, `Finish`, and
+`ReportUsage`.
 
 ## First Runnable Moment
 
@@ -194,7 +222,7 @@ its caller the same typed result. A timeline shows why each task ran.
 | Phase | Deliverable | Proof |
 | --- | --- | --- |
 | 0. Core | Contracts, `Apply`, delegation, and continuation, in memory | The first runnable moment, plus randomized crash and ordering tests. |
-| 1. Running system | Scheduler service, PostgreSQL, API, SDK, workers, and CLI | A worker is killed between submitting and continuing, without duplicated children. A paused worker's late result is rejected. History survives a restart. |
+| 1. Distributed system | Scheduler, PostgreSQL, API, SDK, workers, and CLI in Docker Compose | A worker container is killed between submitting and continuing, without duplicated children. A paused worker's late result is rejected. Two schedulers run at once, and one is killed, without a lost or doubled transition. |
 | 2. Interchangeable processors | Model and human implementations, with a spending cap | One contract is fulfilled by a program, a model, me, and a composition, and all pass its conformance test. |
 | 3. End-to-end demo | One useful workflow on my own repositories | It uses all of the above. I answer a question later, with no worker running, and get the report. **V1 ends here.** |
 
@@ -208,13 +236,13 @@ system; it does not define it.
 
 These build on v1 without replacing it: scheduler-driven choice and escalation
 between implementations, project priorities and budgets, versioned context,
-caching, a web UI, and remote deployment. Real use decides the order.
+caching, a web UI, and deployment to Kubernetes. Real use decides the order.
 
 ## Out Of Scope For V1
 
 - The later directions above.
 - Speculative or quorum attempts, forecasts, and schedule optimization.
-- Several scheduler instances, Kubernetes, and self-hosted inference.
+- Running on Kubernetes, autoscaling, and self-hosted inference.
 - Multi-human workflows and changing repositories.
 
 ## Main Design Risk
