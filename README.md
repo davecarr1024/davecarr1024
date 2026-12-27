@@ -10,7 +10,7 @@ A high-level goal of my development practice is not being stuck: moving steadily
 
 ## Start Here
 
-This repository is the cross-project hub for five kinds of durable context:
+This repository is the cross-project hub for six kinds of durable context:
 
 - [Projects](projects.md) is the index of active, completed, historical, and
   candidate projects.
@@ -25,6 +25,10 @@ This repository is the cross-project hub for five kinds of durable context:
 - [Research](research/README.md) is reserved for findings that genuinely span
   multiple repositories. Project-specific research moves into that project's
   own `research/` directory.
+- [Skills](skills/) holds the agent skills shared by Codex and Claude Code,
+  symlinked into `~/.codex/skills` and `~/.claude/skills`. The
+  [hobby project workflow](skills/hobby-project-workflow/SKILL.md) is the
+  first.
 
 The current project entry points include:
 

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Hobby Project Workflow"
+  short_description: "Shape small-world projects into verified increments"
+  default_prompt: "Use $hobby-project-workflow to help me turn a project idea into a named, designed, verified first milestone."
