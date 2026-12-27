@@ -75,6 +75,8 @@ The projects that stay interesting usually have:
 - `future-project-designs/typed-game-engine.md`: future design for a C++23 statically validated game object tree with typed properties, behaviors, and messages.
 - `future-project-designs/symbolic-math-lab.md`: future design for a SymPy-like C++23 symbolic expression and rewrite system.
 - `future-project-designs/faultline.md`: future design for an operationally rigorous distributed earthquake-data pipeline with protobuf service contracts, a queryable event store, map UI, and observable scaling behavior.
+- `future-project-designs/denden.md`: future design for a self-hosted Go system that represents AI, deterministic, and human work as durable typed tasks owned by a scheduler.
+- `future-project-designs/denden-origin.md`: original Denden concept, retained as provenance.
 
 ## Future Project Designs
 
@@ -94,6 +96,7 @@ designs. These are related by philosophy, not necessarily shared code.
 | Spring Body Lab | ODE-driven material | Can a small deterministic laboratory make numerical integration, deformable materials, fracture, and structural failure visible and testable? | One spring compares several integrators against its analytic solution in a headless test and browser inspector. |
 | Rigid Body Lab | Rigid pose and contact | Can a small deterministic laboratory make rotation, collision impulses, and joints understandable without recreating Bullet? | A falling circle collides with a floor and explains its normal, impulse, and changed state. |
 | Faultline | EarthquakeEvent | Can a small distributed data platform make the operational life of a real-time pipeline visible and understandable? | A fixture event flows through protobuf Go services into PostgreSQL and appears on a browser map, with stored provenance linking it to its ingestion run. |
+| Denden | Task | Can AI-assisted work run as durable, typed tasks whose implementations (program, model, human, or composition) are interchangeable? | A task delegates two parallel tasks and continues to a join; a single-step replacement gives its caller the same typed result. |
 
 See `future-project-designs/railroad-worlds.md` for the consolidated railroad-family design, the individual project design docs, `future-project-designs/railroad-fit-analysis.md` for the cross-project fit analysis, and [Paper Railroad's train-book study](https://github.com/davecarr1024/paper_railroad/tree/main/research/train_book) for the *American Railway* source-text fingerprint and cross-references.
 

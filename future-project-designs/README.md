@@ -18,6 +18,7 @@ The goal is to make ideas easy to edit from anywhere, including a phone, before 
 - `spreadsheet-wars.md`: future design for a naval operations analysis sandbox centered on probabilistic salvo, detection, and decision models.
 - `go-forth.md`: future design for an approximate, destination-discovery Japan railway adventure planner.
 - `faultline.md`: future design for an operationally rigorous distributed earthquake-data pipeline with protobuf service contracts, a queryable event store, map UI, and observable scaling behavior.
+- `denden.md`: future design for a self-hosted Go system that represents AI, deterministic, and human work as durable typed tasks owned by a scheduler.
 
 ## Promoted Origin Designs
 
@@ -33,6 +34,8 @@ guidance, findings, and executable artifacts live in the linked project repo.
 
 - `railroad-worlds-origin.md`: original design seed retained as provenance for
   the refined railroad-world family.
+- `denden-origin.md`: original Denden concept, retained as provenance
+  for `denden.md`.
 - `railroad-fit-analysis.md`: comparison of the three railroad ideas against the developer-record goals.
 - `train-book-alignment.md`: book-derived analysis connecting *The American Railway* to the railroad-world ideas.
 
