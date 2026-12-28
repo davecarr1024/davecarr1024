@@ -15,6 +15,10 @@ These standards summarize the patterns already present across my checked-out rep
   mutation is intended. Treat mutation as an explicit design choice.
 - Return or raise context-rich errors. Do not swallow failures.
 - Keep generated artifacts derived from their source definitions.
+- Every committed explanatory diagram needs a nearby reader-facing key and a
+  compact table that explains its marked points, symbols, layers, and selected
+  objects. Renderers may format completed evidence for those tables but must
+  not perform hidden analysis to populate them.
 - Comments should explain non-obvious logic, design decisions, invariants, and
   tradeoffs, not restate code. Add file-level or class-level comments when an
   abstraction's role would otherwise be ambiguous to a fresh reader.
